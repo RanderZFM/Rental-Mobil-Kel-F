@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DriveEasy — Jasa rental mobil premium terpercaya di Bandung. Armada terawat, pengemudi profesional, asuransi all-risk. Booking online 60 detik.">
+  <meta name="keywords" content="rental mobil bandung, sewa mobil bandung, car rental premium, driveeasy">
+  <title>DriveEasy — Premium Car Rental Bandung</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 24 L9 12 L15 12 L17 8 L25 8 L30 24Z' stroke='%23d4a84b' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='26' r='3.5' stroke='%23d4a84b' stroke-width='2'/%3E%3Ccircle cx='23' cy='26' r='3.5' stroke='%23d4a84b' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <svg class="ldr-ico" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 32L12 16H20L23 10H32L38 32Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="14" cy="34" r="4" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="32" cy="34" r="4" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <div class="ldr-bar"><div class="ldr-fill" id="ldrFill"></div></div>
+      <span class="ldr-label" id="ldrLabel">0%</span>
+    </div>
+  </div>
+
+  
+  <header id="header">
+    <div class="nav-inner">
+      <a href="#beranda" class="logo">
+        <div class="logo-ico">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 24 L9 12 L15 12 L17 8 L25 8 L30 24Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="11" cy="26" r="3.5" stroke="currentColor" stroke-width="1.5"/><circle cx="23" cy="26" r="3.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div class="logo-txt">
+          <span class="logo-name">DriveEasy</span>
+          <span class="logo-sub">Premium Rental</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#armada">Armada</a>
+        <a href="#keunggulan">Layanan</a>
+        <a href="#promo">Promo</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+622212345678" class="btn-outline-sm">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.62 4.39 2 2 0 0 1 3.59 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l1.27-1.28a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Hubungi
+        </a>
+        <button class="btn-primary" onclick="bukaPemesananCepat()">Pesan Sekarang <span class="btn-arrow">→</span></button>
+      </div>
+
+      <button class="burger" id="burger" onclick="toggleMenu()">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#armada" onclick="tutupMenu()">Armada</a>
+      <a href="#keunggulan" onclick="tutupMenu()">Layanan</a>
+      <a href="#promo" onclick="tutupMenu()">Promo</a>
+      <a href="#kontak" onclick="tutupMenu()">Kontak</a>
+      <hr>
+      <a href="tel:+628111399585">📞 (+62) 8111399585</a>
+    </div>
+  </header>
+
+  
+  <section class="hero" id="beranda">
+    <div class="hero-bg">
+      <div class="orb a"></div>
+      <div class="orb b"></div>
+      <div class="orb c"></div>
+      <div class="grid-lines"></div>
+    </div>
+
+    <div class="hero-body">
+      <div class="eyebrow reveal">
+        <span class="eyebrow-dot"></span>
+        Bandung's Premier Car Rental Since 2018
+        <span class="eyebrow-chip">50+ Armada</span>
+      </div>
+
+      <h1 class="hero-h1 reveal" style="--d:80ms">
+        <span>Setiap Perjalanan</span>
+        <em>Layak Terasa</em>
+        <strong>Istimewa<span class="period">.</span></strong>
+      </h1>
+
+      <p class="hero-p reveal" style="--d:180ms">
+        Armada premium terawat · Pengemudi profesional bersertifikat · Asuransi all-risk.<br>
+        Booking online dalam 60 detik, antar jemput ke lokasi Anda.
+      </p>
+
+      <div class="search-box reveal" style="--d:280ms">
+        <div class="sb-field">
+          <label>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Kota
+          </label>
+          <select id="selectKota">
+            <option value="">Pilih kota…</option>
+            <option>Bandung</option><option>Jakarta</option>
+            <option>Surabaya</option><option>Yogyakarta</option>
+          </select>
+        </div>
+        <div class="sb-sep"></div>
+        <div class="sb-field">
+          <label>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Tanggal Ambil
+          </label>
+          <input type="date" id="tglAmbil">
+        </div>
+        <div class="sb-sep"></div>
+        <div class="sb-field">
+          <label>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Tanggal Kembali
+          </label>
+          <input type="date" id="tglKembali">
+        </div>
+        <button class="sb-btn" onclick="cariMobil()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Cari
+        </button>
+      </div>
+
+      <div class="hero-stats reveal" style="--d:380ms">
+        <div class="hstat">
+          <span class="hstat-n" id="counterArmada">0</span>
+          <span class="hstat-l">Unit Armada</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-n">4.9<sup>★</sup></span>
+          <span class="hstat-l">Rating</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-n" id="counterTrip">0</span>
+          <span class="hstat-l">Perjalanan</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-n" id="counterTahun">0</span>
+          <span class="hstat-l">Tahun Berdiri</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><div class="scroll-line"></div><span>Scroll</span></div>
+  </section>
+
+  
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Toyota Avanza</span><span class="td">◆</span>
+      <span>Innova Reborn</span><span class="td">◆</span>
+      <span>Pajero Sport</span><span class="td">◆</span>
+      <span>Alphard Executive</span><span class="td">◆</span>
+      <span>Honda CR-V</span><span class="td">◆</span>
+      <span>Kia Carnival</span><span class="td">◆</span>
+      <span>Xenia Deluxe</span><span class="td">◆</span>
+      <span>Honda Freed</span><span class="td">◆</span>
+      <span>Toyota Avanza</span><span class="td">◆</span>
+      <span>Innova Reborn</span><span class="td">◆</span>
+      <span>Pajero Sport</span><span class="td">◆</span>
+      <span>Alphard Executive</span><span class="td">◆</span>
+      <span>Honda CR-V</span><span class="td">◆</span>
+      <span>Kia Carnival</span><span class="td">◆</span>
+      <span>Xenia Deluxe</span><span class="td">◆</span>
+      <span>Honda Freed</span><span class="td">◆</span>
+    </div>
+  </div>
+
+  
+  <section class="sec" id="armada">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eye">Armada Kendaraan</span>
+        <h2 class="sec-title">Pilih Kendaraan<br><em>Sempurna</em> Anda</h2>
+        <p class="sec-sub">Semua kendaraan bergaransi asuransi all-risk, servis rutin tiap 5.000 km.</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <div class="filter-pills">
+          <button class="pill active" onclick="filterKategori('semua',this)">Semua</button>
+          <button class="pill" onclick="filterKategori('mpv',this)">MPV</button>
+          <button class="pill" onclick="filterKategori('suv',this)">SUV</button>
+          <button class="pill" onclick="filterKategori('luxury',this)">Luxury</button>
+          <button class="pill" onclick="filterKategori('hemat',this)">Ekonomi</button>
+        </div>
+        <div class="filter-meta">
+          <span class="filter-count" id="jumlahHasil"></span>
+          <select class="sort-sel" onchange="urutkan(this.value)">
+            <option value="default">Urutkan</option>
+            <option value="termurah">Harga Termurah</option>
+            <option value="termahal">Harga Termahal</option>
+            <option value="rating">Rating Terbaik</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="car-grid" id="gridMobil"></div>
+    </div>
+  </section>
+
+  
+  <section class="sec sec-dark" id="keunggulan">
+    <div class="wrap">
+      <div class="two-col">
+        <div class="col-left reveal">
+          <span class="sec-eye">Mengapa DriveEasy?</span>
+          <h2 class="sec-title">Standar Premium<br>di Setiap <em>Detail</em></h2>
+          <p class="sec-sub" style="text-align:left;max-width:340px">
+            Kami tidak hanya menyewakan kendaraan — kami menghadirkan pengalaman perjalanan yang tak terlupakan.
+          </p>
+          <button class="btn-primary" style="margin-top:32px" onclick="document.getElementById('armada').scrollIntoView({behavior:'smooth'})">
+            Lihat Armada <span class="btn-arrow">→</span>
+          </button>
+        </div>
+        <div class="col-right">
+          <div class="feat-grid">
+            <div class="feat-card reveal" style="--d:0ms">
+              <div class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <h4>Asuransi All-Risk</h4>
+              <p>Perlindungan komprehensif tanpa biaya tambahan.</p>
+            </div>
+            <div class="feat-card reveal" style="--d:80ms">
+              <div class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+              <h4>Pengemudi Bersertifikat</h4>
+              <p>Minimal 3 tahun, profesional, tepat waktu.</p>
+            </div>
+            <div class="feat-card reveal" style="--d:160ms">
+              <div class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <h4>Layanan 24/7</h4>
+              <p>Dukungan pelanggan kapanpun Anda butuhkan.</p>
+            </div>
+            <div class="feat-card reveal" style="--d:240ms">
+              <div class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <h4>Antar ke Lokasi</h4>
+              <p>Gratis radius 10 km — rumah, bandara, hotel.</p>
+            </div>
+            <div class="feat-card reveal" style="--d:320ms">
+              <div class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+              <h4>Armada Terawat</h4>
+              <p>Servis rutin 5.000 km. Prima, bersih, harum.</p>
+            </div>
+            <div class="feat-card reveal" style="--d:400ms">
+              <div class="fc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+              <h4>Bayar Fleksibel</h4>
+              <p>Transfer, kartu kredit, GoPay, OVO, Dana.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="sec" id="promo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eye">Penawaran Terbatas</span>
+        <h2 class="sec-title">Hemat Lebih <em>Banyak</em></h2>
+      </div>
+      <div class="promo-grid">
+        <div class="promo-card pc-blue reveal">
+          <div class="pc-discount">10%</div>
+          <div class="pc-code">MEMBER10</div>
+          <h3>Diskon Member Baru</h3>
+          <p>Booking pertama Anda dapat diskon langsung untuk semua kendaraan.</p>
+          <button onclick="pakaiPromo('MEMBER10')">Gunakan Kode →</button>
+        </div>
+        <div class="promo-card pc-purple reveal" style="--d:100ms">
+          <div class="pc-discount">25%</div>
+          <div class="pc-code">WEEKEND25</div>
+          <h3>Weekend Spesial</h3>
+          <p>Booking Sabtu–Minggu hemat 25% tanpa minimum hari sewa.</p>
+          <button onclick="pakaiPromo('WEEKEND25')">Gunakan Kode →</button>
+        </div>
+        <div class="promo-card pc-teal reveal" style="--d:200ms">
+          <div class="pc-discount">15%</div>
+          <div class="pc-code">KORPORAT15</div>
+          <h3>Korporat Partner</h3>
+          <p>Khusus perusahaan kontrak minimal 7 hari, berlaku sepanjang tahun.</p>
+          <button onclick="pakaiPromo('KORPORAT15')">Gunakan Kode →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="sec sec-dark" id="caraKerja">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eye">Cara Kerja</span>
+        <h2 class="sec-title">Pesan dalam <em>3 Langkah</em></h2>
+        <p class="sec-sub">Proses booking mudah, cepat, dan transparan — tanpa ribet.</p>
+      </div>
+      <div class="steps-row">
+        <div class="step-card reveal" style="--d:0ms">
+          <div class="step-num">01</div>
+          <div class="step-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <h4>Pilih Kendaraan</h4>
+          <p>Telusuri armada kami, pilih kendaraan sesuai kebutuhan dan budget Anda.</p>
+        </div>
+        <div class="step-connector reveal" style="--d:80ms">
+          <svg width="40" height="12" viewBox="0 0 40 12" fill="none"><path d="M0 6h32m0 0l-6-5m6 5l-6 5" stroke="var(--gold)" stroke-width="1.5"/></svg>
+        </div>
+        <div class="step-card reveal" style="--d:120ms">
+          <div class="step-num">02</div>
+          <div class="step-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h4>Isi Data & Jadwal</h4>
+          <p>Lengkapi formulir pemesanan: tanggal, lokasi antar-jemput, dan preferensi.</p>
+        </div>
+        <div class="step-connector reveal" style="--d:200ms">
+          <svg width="40" height="12" viewBox="0 0 40 12" fill="none"><path d="M0 6h32m0 0l-6-5m6 5l-6 5" stroke="var(--gold)" stroke-width="1.5"/></svg>
+        </div>
+        <div class="step-card reveal" style="--d:240ms">
+          <div class="step-num">03</div>
+          <div class="step-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4>Konfirmasi & Jalan!</h4>
+          <p>Tim kami siap mengantar kendaraan ke lokasi Anda. Tinggal jalan!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="sec" id="testimoni">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-eye">Testimoni Pelanggan</span>
+        <h2 class="sec-title">Kata <em>Mereka</em></h2>
+        <p class="sec-sub">Lebih dari 5.000 pelanggan telah mempercayakan perjalanan mereka kepada DriveEasy.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal" style="--d:0ms">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Pelayanan luar biasa! Mobilnya bersih, wangi, dan tepat waktu. Pengemudinya sangat ramah dan profesional. Pasti sewa lagi di DriveEasy."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AS</div>
+            <div>
+              <div class="testi-name">Andi Setiawan</div>
+              <div class="testi-role">Pengusaha · Bandung</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="--d:100ms">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Booking mudah, harga transparan, dan Alphard-nya mewah banget. Cocok untuk acara pernikahan keluarga kami. Highly recommended!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RM</div>
+            <div>
+              <div class="testi-name">Rina Maharani</div>
+              <div class="testi-role">Event Planner · Jakarta</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="--d:200ms">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Sudah 2 tahun langganan untuk keperluan kantor. Armada selalu prima, proses invoice rapi. Tim support responsif 24 jam!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">BW</div>
+            <div>
+              <div class="testi-name">Budi Wicaksono</div>
+              <div class="testi-role">GM Operations · PT Telekomunikasi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer id="kontak">
+    <div class="wrap footer-grid">
+      <div class="fg-brand">
+        <a href="#" class="logo">
+          <div class="logo-ico"><svg viewBox="0 0 32 32" fill="none"><path d="M4 24 L9 12 L15 12 L17 8 L25 8 L30 24Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="11" cy="26" r="3.5" stroke="currentColor" stroke-width="1.5"/><circle cx="23" cy="26" r="3.5" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <div class="logo-txt"><span class="logo-name">DriveEasy</span><span class="logo-sub">Premium Rental</span></div>
+        </a>
+        <p>Jasa rental mobil terpercaya di Bandung. Armada premium, pengemudi profesional, layanan 24 jam sejak 2018.</p>
+        <div class="socials">
+          <a href="#" class="social">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://wa.me/6281234567890" target="_blank" class="social">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="fg-col">
+        <h5>Layanan</h5>
+        <a href="#">Rental Harian</a><a href="#">Rental Mingguan</a>
+        <a href="#">Rental Bulanan</a><a href="#">Dengan Pengemudi</a>
+        <a href="#">Lepas Kunci</a><a href="#">Antar Jemput Bandara</a>
+      </div>
+      <div class="fg-col">
+        <h5>Perusahaan</h5>
+        <a href="#">Tentang Kami</a><a href="#">Armada</a>
+        <a href="#">Karir</a><a href="#">Blog</a>
+        <a href="#">Syarat & Ketentuan</a><a href="#">Kebijakan Privasi</a>
+      </div>
+      <div class="fg-col">
+        <h5>Kontak</h5>
+        <div class="fc-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Jl. Asia Afrika No. 88, Braga, Bandung</span></div>
+        <div class="fc-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.62 4.39 2 2 0 0 1 3.59 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l1.27-1.28a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(022) 1234-5678</span></div>
+        <div class="fc-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>info@driveeasy.co.id</span></div>
+        <div class="fc-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Buka 24 Jam / 7 Hari</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap footer-bottom-row">
+        <span>&copy; 2026 CV. DriveEasy Rental. All rights reserved.</span>
+        <div><a href="#">Privasi</a><a href="#">Ketentuan</a><a href="#">Sitemap</a></div>
+      </div>
+    </div>
+  </footer>
+
+  
+  <a class="wa-fab" href="https://wa.me/6285710281943" target="_blank" aria-label="WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  
+  <div class="overlay" id="modalPemesanan">
+    <div class="modal" role="dialog">
+      <div class="modal-head">
+        <div class="modal-info">
+          <div class="modal-eye">Formulir Pemesanan</div>
+          <h3 class="modal-car" id="modalNamaMobil">Kendaraan</h3>
+          <p class="modal-price" id="modalHargaMobil"></p>
+        </div>
+        <div class="modal-img-wrap">
+          <img id="modalImgMobil" src="" alt="" class="modal-img">
+        </div>
+        <button class="modal-x" onclick="tutupModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="mf-row">
+          <div class="mf-field">
+            <label>Nama Lengkap *</label>
+            <input type="text" id="inputNama" placeholder="Sesuai KTP">
+          </div>
+        </div>
+        <div class="mf-row mf-2col">
+          <div class="mf-field">
+            <label>No. WhatsApp *</label>
+            <input type="tel" id="inputTelp" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="mf-field">
+            <label>Email *</label>
+            <input type="email" id="inputEmail" placeholder="email@kamu.com">
+          </div>
+        </div>
+        <div class="mf-row mf-2col">
+          <div class="mf-field">
+            <label>Tanggal Ambil *</label>
+            <input type="date" id="inputTglAmbil" onchange="hitungTotal()">
+          </div>
+          <div class="mf-field">
+            <label>Tanggal Kembali *</label>
+            <input type="date" id="inputTglKembali" onchange="hitungTotal()">
+          </div>
+        </div>
+        <div class="mf-row">
+          <div class="mf-field">
+            <label>Dengan Pengemudi?</label>
+            <select id="inputPengemudi" onchange="hitungTotal()">
+              <option value="tidak">Tidak — Lepas Kunci</option>
+              <option value="ya">Ya — +Rp 200.000/hari</option>
+            </select>
+          </div>
+        </div>
+        <div class="mf-promo">
+          <div class="mf-field" style="flex:1">
+            <label>Kode Promo</label>
+            <input type="text" id="inputPromo" placeholder="Masukkan kode…" style="text-transform:uppercase">
+          </div>
+          <button class="btn-apply" onclick="cekPromo()">Terapkan</button>
+        </div>
+
+        <div class="cost-box" id="ringkasanBiaya" style="display:none">
+          <div class="cost-row"><span>Sewa Kendaraan</span><strong id="rbSewa">—</strong></div>
+          <div class="cost-row" id="rbSopirBaris" style="display:none"><span>Biaya Pengemudi</span><strong id="rbSopir">—</strong></div>
+          <div class="cost-row cost-green" id="rbDiskonBaris" style="display:none"><span>Diskon Promo 🎉</span><strong id="rbDiskon">—</strong></div>
+          <div class="cost-row"><span>PPN 11%</span><strong id="rbPajak">—</strong></div>
+          <div class="cost-total"><span>Total Tagihan</span><strong id="rbTotal">—</strong></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn-confirm" onclick="konfirmasipesan()">
+          Konfirmasi Pemesanan <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ── E-KWITANSI / PESANAN BERHASIL ── -->
+  <div class="overlay" id="modalSukses">
+    <div class="modal modal-receipt" role="dialog">
+      <div class="receipt-body">
+        <!-- Success Icon -->
+        <div class="receipt-success-icon">
+          <div class="receipt-check-ring">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="receipt-check-pulse"></div>
+        </div>
+        <h3 class="receipt-title">Pemesanan Berhasil!</h3>
+        <p class="receipt-subtitle">Tim kami akan menghubungi Anda via WhatsApp dalam <strong>30 menit</strong>.</p>
+
+        <!-- Receipt / Struk Card -->
+        <div class="receipt-card">
+          <div class="receipt-card-header">
+            <div class="receipt-brand">
+              <svg viewBox="0 0 32 32" fill="none" width="20" height="20"><path d="M4 24 L9 12 L15 12 L17 8 L25 8 L30 24Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="11" cy="26" r="3.5" stroke="currentColor" stroke-width="1.5"/><circle cx="23" cy="26" r="3.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>DriveEasyCar</span>
+            </div>
+            <div class="receipt-label">E-Kwitansi</div>
+          </div>
+
+          <div class="receipt-divider">
+            <span class="receipt-divider-notch left"></span>
+            <span class="receipt-divider-line"></span>
+            <span class="receipt-divider-notch right"></span>
+          </div>
+
+          <!-- Booking ID -->
+          <div class="receipt-booking-id">
+            <span class="receipt-booking-label">Kode Booking</span>
+            <span class="receipt-booking-code" id="nomorBooking">BK--------</span>
+          </div>
+
+          <div class="receipt-divider-dashed"></div>
+
+          <!-- Detail Rows -->
+          <div class="receipt-details" id="detailRingkas">
+            <!-- Dynamically injected -->
+          </div>
+
+          <div class="receipt-divider">
+            <span class="receipt-divider-notch left"></span>
+            <span class="receipt-divider-line"></span>
+            <span class="receipt-divider-notch right"></span>
+          </div>
+
+          <div class="receipt-total-row" id="receiptTotalRow">
+            <span>Total Tagihan</span>
+            <strong id="receiptTotalValue">—</strong>
+          </div>
+
+          <div class="receipt-footer-note">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Simpan kode booking ini sebagai bukti pemesanan Anda.</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="receipt-actions">
+          <button class="btn-wa-chat" onclick="sendWhatsApp()" id="btnChatAdmin">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Chat Admin
+          </button>
+          <button class="btn-outline-back" onclick="tutupSemua()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5m0 0l7 7m-7-7l7-7"/></svg>
+            Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
